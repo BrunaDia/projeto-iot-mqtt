@@ -18,7 +18,7 @@ def percentile(values, p):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("ficheiros", nargs="*", help="CSV(s) dos monitores")
-    parser.add_argument("--pasta", default=str(Path.home() / "projeto" / "logs"))
+    parser.add_argument("--pasta", default=str(Path(__file__).resolve().parent.parent / "resultados"))
     args = parser.parse_args()
     files = args.ficheiros or glob.glob(str(Path(args.pasta) / "resultados_*.csv"))
     rows = []
